@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Preloader : MonoBehaviour
 {
@@ -10,67 +8,59 @@ public class Preloader : MonoBehaviour
 
     public int screen;
 
-    private void Awake() {
-        Time.timeScale = 0;
+    private void Awake()
+    {
+        Time.timeScale = 0; // O jogo começa pausado
         screen = 1;
     }
 
-    public void Next() {
-        if(screen < Telas.Length) {
+    public void Next()
+    {
+        if (screen < Telas.Length)
+        {
             screen++;
+        }
+        else
+        {
+            // Se estiver na última tela e apertar Next, o jogo começa
+            Play();
         }
     }
 
-    public void Previous () {
-        if(screen > 1) {
+    public void Previous()
+    {
+        if (screen > 1)
+        {
             screen--;
         }
     }
 
+    // Otimização: Chame isso apenas quando mudar de tela, não todo frame no Update
     private void ShowButtons()
     {
-        if(screen == 1) {
-            btn_left.SetActive(false);
-            btn_right.SetActive(true);
-        } else if(screen == Telas.Length) {
-            btn_left.SetActive(true);
-            btn_right.SetActive(false);
-        } else {
-            btn_left.SetActive(true);
-            btn_right.SetActive(true);
-        }
+        btn_left.SetActive(screen > 1);
+
+        // Se for a última tela, o botão 'Next' pode virar um 'Play' visualmente no Unity
+        btn_right.SetActive(true);
     }
 
-    private void ShowScreen() {
-        switch (screen)
+    private void ShowScreen()
+    {
+        for (int i = 0; i < Telas.Length; i++)
         {
-            case 1:
-                Telas[0].SetActive(true);
-                Telas[1].SetActive(false);
-                Telas[2].SetActive(false);
-                break;
-            case 2:
-                Telas[0].SetActive(false);
-                Telas[1].SetActive(true);
-                Telas[2].SetActive(false);
-                break;
-            case 3:
-                Telas[0].SetActive(false);
-                Telas[1].SetActive(false);
-                Telas[2].SetActive(true);
-                break;
-            default:
-                break;
+            Telas[i].SetActive((i + 1) == screen);
         }
     }
 
-    private void Update() {
+    private void Update()
+    {
         ShowScreen();
         ShowButtons();
     }
 
-    public void Play() {
-        Time.timeScale = 1;
-        this.gameObject.SetActive(false);
+    public void Play()
+    {
+        Time.timeScale = 1; // DESTRAVA o jogo (física, timers, spawns voltam a rodar)
+        this.gameObject.SetActive(false); // Esconde o painel de tutorial
     }
 }
