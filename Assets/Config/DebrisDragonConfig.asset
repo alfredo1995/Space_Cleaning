@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: DebrisDragonConfig
   m_EditorClassIdentifier: 
   life: 100
-  loseLifePercent: 30
+  loseLifePercent: 50
   hoverForce: 1
   maxCharge: 1.5
-  timeToSpawn: 1
-  speed: 1
-  amountDebris: 5
+  timeToSpawn: 8
+  speed: 2.5
+  amountDebris: 8
+  gpsShowTime: 5
