@@ -1,0 +1,137 @@
+═══════════════════════════════════════════════════════════════════
+    DEBRIS - SPACE CLEANING GAME - DESCRIÇÃO OFICIAL
+═══════════════════════════════════════════════════════════════════
+
+🚀 SOBRE O JOGO
+
+A Terra está em perigo! Uma enorme quantidade de lixo espacial orbita 
+nosso planeta, ameaçando satélites e a própria atmosfera terrestre. 
+Como piloto de uma nave de limpeza espacial, sua missão é coletar o 
+máximo de detritos possível antes que seja tarde demais!
+
+───────────────────────────────────────────────────────────────────
+
+🎯 OBJETIVO
+
+Colete o lixo espacial para pontuar e proteja a Terra! Quanto mais 
+lixo você coletar, maior será sua pontuação. Mas cuidado - colisões 
+com satélites e deixar lixo cair na Terra causam dano crítico!
+
+───────────────────────────────────────────────────────────────────
+
+🕹️ CONTROLES
+
+• Setas Direcionais ou WASD - Movimente sua nave
+• Mouse - Posicione a mira para coletar detritos
+• Clique Esquerdo ou Espaço - Ative o sistema de captura magnética
+
+───────────────────────────────────────────────────────────────────
+
+⚡ MECÂNICAS PRINCIPAIS
+
+COLETA DE LIXO
+Aproxime-se dos detritos espaciais e use o sistema magnético para 
+capturá-los. Cada detrito tem uma massa específica que contribui 
+para sua pontuação final.
+
+SATÉLITES (SATs)
+Satélites aparecem periodicamente e se movem pelo espaço:
+  • Evite colisões! Cada impacto causa 50% de dano à Terra
+  • 2 colisões = Game Over!
+  • Destrua satélites (4 hits) para criar mais detritos
+
+PONTUAÇÃO
+Seu score é calculado pelo peso total coletado × multiplicador
+
+───────────────────────────────────────────────────────────────────
+
+⚠️ PERIGOS
+
+• COLISÕES COM SATÉLITES - Causam 50% de dano à Terra por impacto
+• LIXO NA TERRA - Detritos que atingem o planeta causam dano
+• SOBRECARGA - Excesso de peso deixa sua nave lenta
+
+───────────────────────────────────────────────────────────────────
+
+💡 DICAS ESTRATÉGICAS
+
+1. Priorize os detritos maiores - Valem mais pontos!
+2. Fique atento aos satélites - Aparecem em intervalos regulares
+3. Gerencie sua capacidade - Não sobrecarregue sua nave
+4. Proteja a Terra - Evite que lixo caia no planeta
+5. Destrua satélites estrategicamente - Geram mais detritos
+
+───────────────────────────────────────────────────────────────────
+
+🏆 CARACTERÍSTICAS
+
+✓ Arte pixel art estilo retro
+✓ Física realista de detritos espaciais
+✓ Sistema de pontuação baseado em peso
+✓ Recordes salvos automaticamente
+✓ Dificuldade progressiva
+✓ Controles responsivos e intuitivos
+
+───────────────────────────────────────────────────────────────────
+
+Você tem o que é preciso para salvar a Terra e alcançar o recorde 
+máximo? A humanidade conta com você, piloto! 🌍✨
+
+═══════════════════════════════════════════════════════════════════
+
+
+
+
+
+═══════════════════════════════════════════════════════════════════
+    VERSÃO COMPACTA (Para redes sociais / descrições curtas)
+═══════════════════════════════════════════════════════════════════
+
+🚀 DEBRIS - Space Cleaning Game
+
+Pilote uma nave de limpeza espacial e colete detritos orbitais 
+antes que destruam a Terra!
+
+COMO JOGAR:
+• Setas/WASD para mover
+• Colete lixo espacial para pontuar
+• Evite satélites (2 colisões = Game Over!)
+• Proteja a Terra de detritos caindo
+
+RECURSOS:
+✓ Física realista
+✓ Sistema de pontuação por peso
+✓ Recordes salvos automaticamente
+✓ Arte pixel art retro
+✓ Controles intuitivos
+
+Salve a Terra e quebre recordes! 🌍✨
+
+═══════════════════════════════════════════════════════════════════
+
+
+
+
+
+═══════════════════════════════════════════════════════════════════
+    VERSÃO MINIMALISTA (Para botões de ajuda / tutorial rápido)
+═══════════════════════════════════════════════════════════════════
+
+🎯 MISSÃO
+Colete lixo espacial e proteja a Terra!
+
+🕹️ CONTROLES
+Movimento: Setas ou WASD
+Captura: Mouse + Clique ou Espaço
+
+⚠️ ATENÇÃO
+• Satélites causam 50% de dano
+• 2 colisões = Game Over!
+• Lixo caindo na Terra causa dano
+
+🏆 PONTUAÇÃO
+Peso Total × Multiplicador
+
+Boa sorte, piloto! 🌍
+
+═══════════════════════════════════════════════════════════════════
