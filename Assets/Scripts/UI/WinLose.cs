@@ -1,41 +1,92 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class WinLose : MonoBehaviour
 {
-    // Singleton para que outros scripts te encontrem fácil
     public static WinLose Instance;
+
+    [Header("UI Panels")]
+    [SerializeField] private GameObject winPanel;
+    [SerializeField] private GameObject losePanel;
+    [SerializeField] private GameObject gameOverPanel;
 
     private void Awake()
     {
-        if (Instance == null) Instance = this;
+        if (Instance == null)
+        {
+            Instance = this;
+            Debug.Log("WinLose Instance criado!");
+        }
+        else
+        {
+            Debug.LogWarning("Já existe uma instância de WinLose!");
+        }
+
+        if (winPanel != null) winPanel.SetActive(false);
+        if (losePanel != null) losePanel.SetActive(false);
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(false);
+            Debug.Log("Game Over Panel desativado no Awake");
+        }
     }
 
     public void Win()
     {
-        Debug.Log("Você venceu! Reiniciando fase...");
-        Restart();
+        SaveScore();
+        Time.timeScale = 0f;
+        if (winPanel != null) winPanel.SetActive(true);
     }
 
     public void Lose()
     {
-        // Procura o RecordManager e manda ele verificar o peso antes de dar o reset
+        SaveScore();
+        Time.timeScale = 0f;
+        if (losePanel != null) losePanel.SetActive(true);
+    }
+
+    public void GameOver()
+    {
+        Debug.Log("GameOver() chamado!");
+        SaveScore();
+        
+        if (gameOverPanel != null)
+        {
+            gameOverPanel.SetActive(true);
+            Debug.Log("Game Over Panel ativado com sucesso!");
+        }
+        else
+        {
+            Debug.LogError("Game Over Panel está NULL! Configure no Inspector do GameController.");
+        }
+        
+        Time.timeScale = 0f;
+        Debug.Log("Time.timeScale = 0");
+    }
+
+    private void SaveScore()
+    {
         RecordManager record = Object.FindFirstObjectByType<RecordManager>();
         if (record != null)
         {
             record.CheckNewRecord();
+            Debug.Log("Pontuação salva!");
         }
-
-        Restart(); // Chama a função que você já tem para recarregar a cena
     }
 
-    private void Restart()
+    public void RestartButton()
     {
-        // Pega o nome da cena que está aberta agora e recarrega
-        string currentScene = SceneManager.GetActiveScene().name;
-        SceneManager.LoadScene(currentScene);
-
-        // Garante que o tempo volte ao normal caso o jogo estivesse pausado
         Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void QuitButton()
+    {
+        Time.timeScale = 1f;
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        #else
+            Application.Quit();
+        #endif
     }
 }

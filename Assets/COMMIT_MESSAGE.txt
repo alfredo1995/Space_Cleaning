@@ -1,0 +1,68 @@
+feat: Implementa sistema completo de Game Over com timer e salvamento de recordes
+
+## Funcionalidades Implementadas
+- Timer de 2 minutos com contagem regressiva em formato MM:SS
+- Tela de Game Over ao término do tempo
+- Sistema de salvamento automático do melhor recorde usando PlayerPrefs
+- Indicador visual de novo recorde
+- Botões de Reiniciar e Sair do jogo
+- Tecla G para testes rápidos (desenvolvimento)
+
+## Arquivos Criados
+- `/Assets/Scripts/UI/GameOverUI.cs` - Gerencia UI do painel de Game Over
+- `/Assets/Scripts/UI/MainMenuUI.cs` - Funções auxiliares de menu
+- `/Assets/Scripts/UI/TestGameOver.cs` - Script de teste para desenvolvimento
+- `/Assets/README_GameOver.md` - Documentação completa do sistema
+- `/Assets/TESTE_GameOver.md` - Guia de testes e troubleshooting
+
+## Arquivos Modificados
+- `/Assets/Scripts/TimeVictory.cs`
+  - Implementado formato MM:SS para o timer
+  - Adicionado método GameOver() ao fim do tempo
+  - Melhorado controle de estado com flag _timeEnded
+  - Adicionado debug logs para troubleshooting
+
+- `/Assets/Scripts/UI/WinLose.cs`
+  - Adicionado método GameOver() público
+  - Implementado salvamento automático de pontuação
+  - Adicionados métodos QuitButton() e RestartButton()
+  - Melhorado sistema de debug com logs detalhados
+  - Corrigida ordem de ativação (painel antes de pausar)
+
+- `/Assets/Scripts/RecordManager.cs`
+  - Adicionada constante HIGH_SCORE_KEY para chave do PlayerPrefs
+  - Expostos métodos GetCurrentScore() e GetHighScore()
+  - Adicionado campo currentScoreDisplay para UI
+  - Implementado PlayerPrefs.Save() para persistência garantida
+
+## Estrutura de UI Criada
+Canvas_Gameplay/UI/GameOverPanel/
+├── Container (painel centralizado 600x500)
+│   ├── TxtGameOverTitle ("TEMPO ESGOTADO!")
+│   ├── TxtCurrentScore (pontuação final)
+│   ├── TxtHighScore (melhor recorde)
+│   ├── TxtNewRecord (indicador de novo recorde)
+│   ├── BtnRestart (botão verde)
+│   └── BtnQuit (botão vermelho)
+└── Timer (contador regressivo no topo)
+
+## Configurações na Cena
+- GameController/WinLose: gameOverPanel configurado
+- RecordManager: TimeVictory e RecordManager configurados
+- GameOverPanel/Container: GameOverUI configurado com referências
+- Todos os botões conectados aos métodos corretos
+
+## Testes
+✅ Timer funcional com contagem regressiva
+✅ Game Over acionado automaticamente ao fim do tempo
+✅ Salvamento de recorde testado e persistente
+✅ UI de Game Over integrada no Canvas_Gameplay
+✅ Botões Reiniciar e Sair funcionais
+✅ Tecla G para teste rápido implementada
+
+## Notas Técnicas
+- Salvamento usando PlayerPrefs com chave "HighScoreWeight"
+- Time.timeScale = 0 para pausar o jogo durante Game Over
+- Painel integrado no Canvas_Gameplay para melhor organização
+- Debug logs adicionados para facilitar troubleshooting
+- Compatível com Unity 6.0 (URP)
