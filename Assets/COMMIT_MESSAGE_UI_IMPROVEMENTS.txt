@@ -1,0 +1,72 @@
+fix: Melhora layout e responsividade do painel de Game Over com entrada de nome
+
+## Problemas Resolvidos
+- Painel de entrada de nome sobrepondo informações de pontuação e recorde
+- Elementos do jogo (personagem, barco) aparecendo na frente da UI
+- Texto do InputField invisível no fundo branco
+- Layout desorganizado com sobreposição de botões
+
+## Melhorias Implementadas
+
+### Layout e Posicionamento
+- Aumentado Container do GameOverPanel para 800x700px para comportar todos elementos
+- Reorganizados textos principais (TEMPO ESGOTADO, PONTUAÇÃO, MELHOR RECORDE) no topo
+  - TxtGameOverTitle: y: 240
+  - TxtCurrentScore: y: 160
+  - TxtHighScore: y: 90
+  - TxtNewRecord: y: 30
+- Reposicionado NameInputPanel para y: -120 (abaixo das informações)
+- Ajustado BtnViewLeaderboard para y: -220
+- Movidos botões REINICIAR e SAIR para parte inferior (y: -300)
+
+### NameInputPanel
+- Tamanho ajustado para 600x160px
+- Fundo escuro semi-transparente (r: 0.15, g: 0.15, b: 0.2, a: 0.95)
+- InputField com fundo branco para melhor visibilidade
+- Botão CONFIRMAR em verde claro (r: 0.2, g: 0.8, b: 0.2)
+- Espaçamento interno otimizado
+
+### InputField
+- Limite de 15 caracteres alfanuméricos
+- Tamanho da fonte: 26pt
+- Cursor dourado mais visível (largura: 2px)
+- Texto digitado em preto (r: 0, g: 0, b: 0) para máxima legibilidade
+- Placeholder em cinza escuro (r: 0.4, g: 0.4, b: 0.4, a: 0.7)
+
+### Renderização
+- Aumentado sortingOrder do Canvas_Gameplay para 100
+- Garante que UI apareça sempre na frente dos sprites do jogo
+- Resolve sobreposição de personagem/barco sobre painel
+
+## Estrutura Final do Layout
+```
+GameOverPanel/Container (800x700)
+├── [TOPO] Informações do jogo (y: 240 a 30)
+│   ├── TEMPO ESGOTADO!
+│   ├── PONTUAÇÃO: X.X KG
+│   ├── MELHOR RECORDE
+│   └── Mensagem de novo recorde
+├── [MEIO] Entrada de dados (y: -120 a -220)
+│   ├── NameInputPanel (campo de nome)
+│   └── BtnViewLeaderboard
+└── [INFERIOR] Ações (y: -300)
+    ├── BtnRestart
+    └── BtnQuit
+```
+
+## Resultado
+- ✅ Nenhuma sobreposição de elementos
+- ✅ Todas informações visíveis simultaneamente
+- ✅ UI sempre renderizada na frente do jogo
+- ✅ Texto do InputField perfeitamente legível
+- ✅ Layout responsivo e bem organizado
+- ✅ Melhor experiência do usuário ao digitar o nome
+
+## Arquivos Modificados
+- Scene.Game.Debris.unity
+  - Canvas_Gameplay (sortingOrder)
+  - GameOverPanel/Container (tamanho)
+  - NameInputPanel (posição, cores, layout)
+  - InputField (configurações de texto e cores)
+  - Elementos de texto (posicionamento)
+  - Botões (posicionamento)

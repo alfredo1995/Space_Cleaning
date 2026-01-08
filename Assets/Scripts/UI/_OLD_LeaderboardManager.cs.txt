@@ -1,0 +1,2 @@
+// Este arquivo foi substituído por /Assets/Scripts/LeaderboardManager.cs
+// Pode ser deletado manualmente no Unity Editor
