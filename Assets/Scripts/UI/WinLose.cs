@@ -35,14 +35,42 @@ public class WinLose : MonoBehaviour
     {
         SaveScore();
         Time.timeScale = 0f;
-        if (winPanel != null) winPanel.SetActive(true);
+        
+        // Usa gameOverPanel se winPanel não estiver configurado
+        GameObject panelToActivate = winPanel != null ? winPanel : gameOverPanel;
+        
+        if (panelToActivate != null)
+        {
+            panelToActivate.SetActive(true);
+        }
     }
 
     public void Lose()
     {
+        Debug.Log("[WinLose] Lose() iniciado");
+        Debug.Log("[WinLose] Chamando SaveScore()");
         SaveScore();
+        Debug.Log("[WinLose] SaveScore() concluído");
+        
+        Debug.Log("[WinLose] Definindo Time.timeScale = 0f");
         Time.timeScale = 0f;
-        if (losePanel != null) losePanel.SetActive(true);
+        Debug.Log("[WinLose] Time.timeScale definido");
+        
+        // Usa gameOverPanel se losePanel não estiver configurado
+        GameObject panelToActivate = losePanel != null ? losePanel : gameOverPanel;
+        
+        if (panelToActivate != null)
+        {
+            Debug.Log($"[WinLose] Ativando painel: {panelToActivate.name}");
+            panelToActivate.SetActive(true);
+            Debug.Log("[WinLose] Painel ativado com sucesso!");
+        }
+        else
+        {
+            Debug.LogError("[WinLose] Nenhum painel configurado! Configure losePanel ou gameOverPanel no Inspector.");
+        }
+        
+        Debug.Log("[WinLose] Lose() finalizado");
     }
 
     public void GameOver()
@@ -66,12 +94,22 @@ public class WinLose : MonoBehaviour
 
     private void SaveScore()
     {
+        Debug.Log("[WinLose] SaveScore() iniciado");
+        Debug.Log("[WinLose] Buscando RecordManager...");
         RecordManager record = Object.FindFirstObjectByType<RecordManager>();
+        
         if (record != null)
         {
+            Debug.Log("[WinLose] RecordManager encontrado, chamando CheckNewRecord()");
             record.CheckNewRecord();
             Debug.Log("Pontuação salva!");
         }
+        else
+        {
+            Debug.LogWarning("[WinLose] RecordManager não encontrado!");
+        }
+        
+        Debug.Log("[WinLose] SaveScore() finalizado");
     }
 
     public void RestartButton()

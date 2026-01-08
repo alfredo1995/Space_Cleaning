@@ -12,11 +12,16 @@ public class SAT_AntiCollision : MonoBehaviour
     private void Start()
     {
         m_Player = GameObject.FindGameObjectWithTag("Player");
-        m_Background.SetActive(false);
+        if (m_Background != null)
+        {
+            m_Background.SetActive(false);
+        }
     }
 
     private void Update()
     {
+        if (m_Player == null || m_Background == null) return;
+
         distance = Vector3.Distance(transform.position, m_Player.transform.position);
 
         if(distance <= proximityDistance)

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -63,13 +63,28 @@ public class SpawnManager : MonoBehaviour
 
     public void InstantiateDebris(Transform spawnPoint, int index)
     {
+        Debug.Log($"[SpawnManager] InstantiateDebris chamado. SpawnPoint: {spawnPoint.name}, Index: {index}");
+        
+        if (index < 0 || index >= debris.Length)
+        {
+            Debug.LogError($"[SpawnManager] Index {index} está fora dos limites! debris.Length: {debris.Length}");
+            return;
+        }
+        
+        Debug.Log($"[SpawnManager] Buscando debris: {debris[index].gameObject.name}");
         GameObject trash = ObjectPoolingForSpaceDebris.SharedInstance.GetItemFromPool(debris[index].gameObject.name);
 
         if (trash != null)
         {
+            Debug.Log($"[SpawnManager] Debris obtido do pool: {trash.name}");
             trash.transform.position = spawnPoint.position;
             trash.transform.rotation = spawnPoint.rotation;
             trash.SetActive(true);
+            Debug.Log($"[SpawnManager] Debris ativado na posição: {spawnPoint.position}");
+        }
+        else
+        {
+            Debug.LogError("[SpawnManager] GetItemFromPool retornou NULL!");
         }
     }
 

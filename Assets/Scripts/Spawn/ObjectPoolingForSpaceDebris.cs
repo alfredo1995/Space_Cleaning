@@ -47,16 +47,28 @@ public class ObjectPoolingForSpaceDebris : MonoBehaviour
 
     public GameObject GetItemFromPool(string name)
     {
+        Debug.Log($"[ObjectPooling] GetItemFromPool chamado para: {name}");
+        
         Pool p = m_Piscinas.Find(pool => pool.m_Name == name);
 
+        if (p == null)
+        {
+            Debug.LogError($"[ObjectPooling] Pool não encontrado para: {name}");
+            return null;
+        }
+
+        Debug.Log($"[ObjectPooling] Pool encontrado. Total de objetos: {p.m_Object.Count}");
+        
         for (int i = 0; i < p.m_Object.Count; i++)
         {
             if (!p.m_Object[i].activeInHierarchy)
             {
+                Debug.Log($"[ObjectPooling] Objeto inativo encontrado no índice {i}");
                 return p.m_Object[i];
             }
         }
 
+        Debug.LogWarning($"[ObjectPooling] Nenhum objeto inativo disponível no pool: {name}");
         return null;
     }
 }

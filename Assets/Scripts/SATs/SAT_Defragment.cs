@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,33 +13,83 @@ public class SAT_Defragment : MonoBehaviour
     private GameConfigSO _gameConfig;
 
     private void Awake() {
-        _spawnManager = GameObject.Find("SpawnManager").GetComponent<SpawnManager>();
-        _sat = GameObject.Find("SpawnManager").GetComponent<SAT_Create>();
-        _failComm = GameObject.Find("Comm_HIT").GetComponent<FailComm>();
+        GameObject spawnManagerObj = GameObject.Find("SpawnManager");
+        if (spawnManagerObj != null)
+        {
+            _spawnManager = spawnManagerObj.GetComponent<SpawnManager>();
+            _sat = spawnManagerObj.GetComponent<SAT_Create>();
+        }
+        
+        GameObject commHitObj = GameObject.Find("Comm_HIT");
+        if (commHitObj != null)
+        {
+            _failComm = commHitObj.GetComponent<FailComm>();
+        }
     }
 
     private void Start() {
-        _screenLimit_Left = _sat.screenLimit_Left;
+        if (_sat != null)
+        {
+            _screenLimit_Left = _sat.screenLimit_Left;
+        }
     }
 
     public void CreateSmallDebris()
     {
-        for (int i = 0; i < _gameConfig.amountDebris; i++)
+        Debug.Log("[SAT_Defragment] CreateSmallDebris iniciado");
+        
+        if (_spawnManager != null)
         {
-            int random = Random.Range(0,8);
-            _spawnManager.InstantiateDebris(transform, random);
+            Debug.Log($"[SAT_Defragment] Criando {_gameConfig.amountDebris} debris");
+            for (int i = 0; i < _gameConfig.amountDebris; i++)
+            {
+                int random = Random.Range(0,8);
+                Debug.Log($"[SAT_Defragment] Criando debris {i+1}/{_gameConfig.amountDebris}, random: {random}");
+                _spawnManager.InstantiateDebris(transform, random);
+            }
+            Debug.Log("[SAT_Defragment] Todos debris criados");
         }
+        else
+        {
+            Debug.LogWarning("[SAT_Defragment] _spawnManager é NULL!");
+        }
+        
+        Debug.Log("[SAT_Defragment] Iniciando FailHover");
+        if (_failComm != null)
+        {
+            _failComm.StartCoroutine(_failComm.FailHover());
+            Debug.Log("[SAT_Defragment] FailHover iniciado");
+        }
+        else
+        {
+            Debug.LogWarning("[SAT_Defragment] _failComm é NULL!");
+        }
+        
+        Debug.Log("[SAT_Defragment] Chamando DestroySAT");
         DestroySAT();
-        _failComm.StartCoroutine(_failComm.FailHover());
     }
 
     private void DestroySAT()
     {
+        Debug.Log("[SAT_Defragment] DestroySAT iniciado");
+        if (_sat != null)
+        {
+            Debug.Log("[SAT_Defragment] Definindo createSAT = true");
+            _sat.createSAT = true;
+        }
+        else
+        {
+            Debug.LogWarning("[SAT_Defragment] _sat é NULL!");
+        }
+        Debug.Log("[SAT_Defragment] Destruindo gameObject");
         Destroy(gameObject);
-        _sat.createSAT = true;
+        Debug.Log("[SAT_Defragment] GameObject destruído");
     }
 
     private void Update() {
-        if(transform.localPosition.x < _screenLimit_Left) { DestroySAT(); }
+        if (_sat != null && transform.localPosition.x < _screenLimit_Left) 
+        { 
+            DestroySAT(); 
+        }
     }
 }
