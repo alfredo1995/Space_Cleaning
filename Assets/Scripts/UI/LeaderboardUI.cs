@@ -22,6 +22,11 @@ public class LeaderboardUI : MonoBehaviour
 
     public void ShowLeaderboard()
     {
+        ShowLeaderboard(true);
+    }
+
+    public void ShowLeaderboard(bool pauseGame)
+    {
         Debug.Log("[LeaderboardUI] ShowLeaderboard chamado");
         
         if (LeaderboardManager.Instance == null)
@@ -46,8 +51,11 @@ public class LeaderboardUI : MonoBehaviour
             Debug.LogError("[LeaderboardUI] ❌ leaderboardPanel é null!");
         }
 
-        Debug.Log("[LeaderboardUI] Pausando jogo (Time.timeScale = 0)");
-        Time.timeScale = 0f;
+        if (pauseGame)
+        {
+            Debug.Log("[LeaderboardUI] Pausando jogo (Time.timeScale = 0)");
+            Time.timeScale = 0f;
+        }
     }
 
     public void HideLeaderboard()

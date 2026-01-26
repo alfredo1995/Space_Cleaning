@@ -12,6 +12,7 @@ public class LeaderboardManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
+            DontDestroyOnLoad(gameObject);
             LoadLeaderboard();
         }
         else
