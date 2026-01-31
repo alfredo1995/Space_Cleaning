@@ -2230,7 +2230,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   lifeUI: {fileID: 1775959821}
-  damageColor: {r: 1, g: 0.3, b: 0.3, a: 1}
   showDebugLogs: 1
 --- !u!1 &369297068
 GameObject:
@@ -18449,6 +18448,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2461831117407077727, guid: a37437843ac39354baf1ac41f97c99e0, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2461831117785305914, guid: a37437843ac39354baf1ac41f97c99e0, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2461831117785305915, guid: a37437843ac39354baf1ac41f97c99e0, type: 3}
+      propertyPath: m_IsTrigger
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2461831117911326500, guid: a37437843ac39354baf1ac41f97c99e0, type: 3}

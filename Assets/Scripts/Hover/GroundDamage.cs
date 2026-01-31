@@ -15,12 +15,6 @@ public class GroundDamage : MonoBehaviour
     [Header("References")]
     [SerializeField] private LifeUI lifeUI;
     
-    [Header("Feedback Visual")]
-    [Tooltip("Cor do sprite quando está no chão")]
-    [SerializeField] private Color damageColor = new Color(1f, 0.5f, 0.5f, 1f);
-    
-    private SpriteRenderer spriteRenderer;
-    private Color originalColor;
     private bool isTouchingGround = false;
     private float damageTimer = 0f;
     
@@ -29,12 +23,6 @@ public class GroundDamage : MonoBehaviour
 
     private void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        if (spriteRenderer != null)
-        {
-            originalColor = spriteRenderer.color;
-        }
-        
         if (lifeUI == null)
         {
             GameObject uiObject = GameObject.Find("UI");
@@ -75,11 +63,6 @@ public class GroundDamage : MonoBehaviour
             {
                 Debug.Log("[GroundDamage] Jogador tocou no chão! Começando dano contínuo.");
             }
-            
-            if (spriteRenderer != null)
-            {
-                spriteRenderer.color = damageColor;
-            }
         }
     }
 
@@ -101,11 +84,6 @@ public class GroundDamage : MonoBehaviour
             if (showDebugLogs)
             {
                 Debug.Log("[GroundDamage] Jogador saiu do chão! Parando dano.");
-            }
-            
-            if (spriteRenderer != null)
-            {
-                spriteRenderer.color = originalColor;
             }
         }
     }
